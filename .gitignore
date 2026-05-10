@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data — never commit raw data to GitHub
+Data/
+data_processed/*.csv
+
+# Keep small, derived files for the dashboard
+!data_processed/regression_results.json
+!data_processed/rem_stations.csv
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
