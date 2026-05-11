@@ -2,7 +2,7 @@
 
 **A causal analysis of two REM openings using ~48.5M anonymized BIXI trip records**
 
-*Dhruv Mehndiratta · May 2026 · [Live dashboard]() · [Code](https://github.com/)*
+*Dhruv Mehndiratta · May 2026 · [Live dashboard](https://transit-rem-bixi.streamlit.app/) · [Code](https://github.com/dmehndiratta/Transit/blob/main/REM.ipynb)*
 
 ---
 
