@@ -184,8 +184,6 @@ with tab_ts:
         labels={"year_week": "Week", "trips": "Mean trips per station per week"},
         height=480,
     )
-    # Use explicit shape + annotation instead of add_vline 
-    # (pandas 3.x + plotly compatibility issue with timestamp annotations)
     fig_ts.add_shape(
         type="line",
         x0=event_date, x1=event_date,
@@ -266,10 +264,10 @@ with tab_meth:
 Did the REM (Réseau express métropolitain) South Shore opening (July 31, 2023) and Deux-Montagnes opening (Nov 17, 2025) cause changes in BIXI bike-share demand at stations within walking distance of the new rail stations?
 
 ### Data
-~48.5M anonymized BIXI trips spanning 2022–2026, downloaded as open data from BIXI Montréal. Aggregated to a station-week panel (~124K rows after deduplication) using a chunked Pandas pipeline — raw data is ~13 GB, too large to load whole. Stations deduplicated by coordinates because BIXI renamed many of them as the REM opened (e.g. *de la Gauchetière / Mansfield* → *Gare Centrale (...)* → *REM Gare Centrale (...)*); naive grouping by name would have treated a single physical station as three across years and broken the DiD.
+~48.5M anonymized BIXI trips spanning 2022–2026, downloaded as open data from BIXI Montréal. Aggregated to a station-week panel (~124K rows after deduplication) using a chunked Pandas pipeline (raw data is ~13 GB, too large to load whole). Stations deduplicated by coordinates because BIXI renamed many of them as the REM opened (e.g. *de la Gauchetière / Mansfield* → *Gare Centrale (...)* → *REM Gare Centrale (...)*); naive grouping by name would have treated a single physical station as three across years and broken the DiD.
 
 ### Treatment definition
-A BIXI station is *treated* if it lies within 500m of a new REM station — the standard transit accessibility threshold (~6-minute walk). 32 stations are within range of South Shore REM stations; 55 of Deux-Montagnes; 8 within range of both.
+A BIXI station is *treated* if it lies within 500m of a new REM station. 32 stations are within range of South Shore REM stations; 55 of Deux-Montagnes; 8 within range of both.
 
 ### Identification
 Two-way fixed effects difference-in-differences:
@@ -283,8 +281,6 @@ Nearest-neighbor matching with k=5 on standardized log(pre-period trips) + latit
 
 - For **Deux-Montagnes**, matching shrank the unmatched +11.6% (p=0.077) to +2.7% (p=0.73) — ~80% of the apparent effect was bias from heterogeneous controls.
 - For **South Shore**, matching grew the unmatched +6.1% (p=0.45) to +10.4% (p=0.22) — heterogeneous controls were diluting a possible real effect.
-
-This pattern is the kind of finding a careful analyst should expect to see and interpret, not run from. Matching isn't about chasing significance; it can cut either direction depending on whether the dilution was bias or noise.
 
 ### Caveats
 - Small treated samples (15 SS, 37 DM after activity filtering) limit statistical power.
